@@ -90,12 +90,13 @@ section+section{margin-top:30px}
 .note{padding:12px 14px;border-radius:4px;background:var(--midt);color:var(--ink);font-size:16px;line-height:1.55}
 .note.g{background:var(--tint)}.note.r{background:var(--badt)}
 /* شريط التثبيت وخطواته في الموقع */
-#inst:not(:empty){margin-bottom:20px}#instp:empty{display:none}#instp:empty+li{border-top:0}
+#inst:not(:empty){margin-bottom:20px}#instp:empty,#insth:empty{display:none}#instp:empty+li{border-top:0}
 .inst{display:flex;align-items:center;min-height:60px;padding:7px 14px;border-radius:4px;background:var(--tint)}
 .inst>svg.i{color:var(--pri);margin-left:12px}.inst b{flex:1;min-width:0;line-height:1.4;text-wrap:balance}
 .inst .btn{margin:0 10px 0 2px}.inst .ib{margin-left:-10px;color:var(--mut)}
 .steps{counter-reset:s;margin:14px 0}.steps li{counter-increment:s;display:flex;margin-top:12px;line-height:1.55}
 .steps li::before{content:counter(s);flex:none;width:28px;height:28px;margin-left:11px;border-radius:50%;background:var(--pri);color:var(--onpri);font-weight:700;font-size:15.5px;line-height:28px;text-align:center}
+.note+.steps{margin-top:16px}
 .steps svg.i{display:inline-block;width:21px;height:21px;vertical-align:-4px;color:var(--pri)}
 .empty{padding:26px 18px;text-align:center}.empty p{color:var(--mut);margin:6px auto 16px;max-width:44ch}
 

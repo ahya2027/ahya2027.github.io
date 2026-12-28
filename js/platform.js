@@ -48,13 +48,16 @@
   var ask = null, ua = root.navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && root.navigator.maxTouchPoints > 1);
   var tell = function () { document.dispatchEvent(new Event('install')); }, mode = function (m) { return !!root.matchMedia && root.matchMedia('(display-mode:' + m + ')').matches; };
   P.install = {
-    ios: ios, phone: ios || /Android/.test(ua),
+    ios: ios, phone: ios || /Android/.test(ua), busy: false,
     inside: function () { return root.navigator.standalone === true || mode('standalone') || mode('minimal-ui'); },
-    can: function () { return P.kind === 'web' && (!!ask || P.install.phone) && !P.install.inside(); },
-    /* yes أو no من نافذة المتصفح، أو نوع الشرح: app داخل تطبيق آخر، ios، menu */
+    can: function () { return P.kind === 'web' && !P.install.busy && !P.install.inside(); },
+    ready: function () { return !!ask; },
+    /* هل يعطي هذا المتصفح نافذة تثبيت أصلًا؟ */
+    hopeful: 'onbeforeinstallprompt' in root,
+    /* yes أو no من نافذة المتصفح، أو نوع الشرح: app داخل تطبيق آخر، ios، menu، other متصفح لا يثبّت */
     run: function () {
-      if (ask) { var e = ask; ask = null; e.prompt(); return e.userChoice.then(function (c) { return c.outcome === 'accepted' ? 'yes' : 'no'; }); }
-      return Promise.resolve(/; wv\)|FBAN|FBAV|FB_IAB|Instagram/.test(ua) || (ios && !/Safari\//.test(ua)) ? 'app' : ios ? 'ios' : 'menu');
+      if (ask) { var e = ask; ask = null; P.install.busy = true; e.prompt(); return e.userChoice.then(function (c) { var y = c.outcome === 'accepted'; P.install.busy = y; return y ? 'yes' : 'no'; }); }
+      return Promise.resolve(/; wv\)|FBAN|FBAV|FB_IAB|Instagram/.test(ua) || (ios && !/Safari\//.test(ua)) ? 'app' : ios ? 'ios' : P.install.phone || P.install.hopeful ? 'menu' : 'other');
     }
   };
   if (P.kind === 'web') {

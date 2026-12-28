@@ -1,7 +1,8 @@
 {
+ "id": "./",
  "name": "أحياء 2027",
  "short_name": "أحياء 2027",
- "description": "امتحانات تجريبية بنظام 2027 وتشخيص نقاط الضعف في الأحياء",
+ "description": "امتحانات تجريبية من 40 سؤالًا بنظام 2027 في العلوم الحياتية، وتشخيص لنقاط ضعفك، وخطة دراسية، وأسئلة PDF للطباعة.",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
@@ -9,6 +10,53 @@
  "display": "standalone",
  "background_color": "#f2f7f5",
  "theme_color": "#07463e",
+ "categories": [
+  "education"
+ ],
+ "screenshots": [
+  {
+   "src": "shots/1.jpg",
+   "sizes": "720x1368",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "الصفحة الرئيسية"
+  },
+  {
+   "src": "shots/2.jpg",
+   "sizes": "720x1368",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "امتحان من 40 سؤالًا"
+  },
+  {
+   "src": "shots/3.jpg",
+   "sizes": "720x1368",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "نقاط الضعف"
+  },
+  {
+   "src": "shots/4.jpg",
+   "sizes": "720x1368",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "ملف PDF للطباعة"
+  },
+  {
+   "src": "shots/w1.jpg",
+   "sizes": "1280x760",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "الصفحة الرئيسية"
+  },
+  {
+   "src": "shots/w2.jpg",
+   "sizes": "1280x760",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "امتحان من 40 سؤالًا"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png",

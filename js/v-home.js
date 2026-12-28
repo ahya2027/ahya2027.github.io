@@ -6,7 +6,7 @@
   V.start = {
     full: true,
     html: function () {
-      return '<div class="hero"><div class="wrap"><div><h1 tabindex="-1">أحياء 2027</h1><p class="by">' + UI.AUTHOR + '</p><p>أسئلة اختيار من متعدد على الرزمة التعليمية، وامتحانات بنظام 2027، وتشخيص لنقاط ضعفك.</p></div>' + omr() + '</div><div class="stitch"></div></div>' +
+      return '<div class="hero"><div class="wrap"><div><h1 tabindex="-1">أحياء 2027</h1><p class="by">' + UI.AUTHOR + '</p><p>أسئلة اختيار من متعدد على الرزمة التعليمية، وامتحانات بنظام 2027، وتشخيص لنقاط ضعفك.</p>' + Site.hero() + '</div>' + omr() + '</div><div class="stitch"></div></div>' +
         '<main class="wrap"><section><h2>اختر فرعك</h2><p class="lead">الفرع يحدد الدروس التي تدخل في امتحانك. تستطيع تغييره من الإعدادات.</p>' +
         '<ul class="pn rows" style="margin-top:14px"><li><button class="rowb" data-a="branch0" data-v="sci">' + ic('test') + '<span class="g"><b>الفرع العلمي</b><span>14 درسًا: كل دروس الرزمة</span></span>' + ic('next') + '</button></li>' +
         '<li><button class="rowb" data-a="branch0" data-v="agr">' + ic('test') + '<span class="g"><b>الفرع الزراعي</b><span>10 دروس: دون الأليلات المتعددة وأجهزة الهيكل والدوران والمناعة</span></span>' + ic('next') + '</button></li></ul></section></main>';
