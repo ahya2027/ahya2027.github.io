@@ -44,6 +44,23 @@
     set: function (list) { if (A) A.setReminders(JSON.stringify(list)); },
     clear: function () { if (A) A.setReminders('[]'); }
   };
+  /* تثبيت الموقع على شاشة الجهاز. المتصفح يعطينا نافذة التثبيت أحيانًا (ask)، وإلا نشرح الخطوات */
+  var ask = null, ua = root.navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && root.navigator.maxTouchPoints > 1);
+  var tell = function () { document.dispatchEvent(new Event('install')); }, mode = function (m) { return !!root.matchMedia && root.matchMedia('(display-mode:' + m + ')').matches; };
+  P.install = {
+    ios: ios, phone: ios || /Android/.test(ua),
+    inside: function () { return root.navigator.standalone === true || mode('standalone') || mode('minimal-ui'); },
+    can: function () { return P.kind === 'web' && (!!ask || P.install.phone) && !P.install.inside(); },
+    /* yes أو no من نافذة المتصفح، أو نوع الشرح: app داخل تطبيق آخر، ios، menu */
+    run: function () {
+      if (ask) { var e = ask; ask = null; e.prompt(); return e.userChoice.then(function (c) { return c.outcome === 'accepted' ? 'yes' : 'no'; }); }
+      return Promise.resolve(/; wv\)|FBAN|FBAV|FB_IAB|Instagram/.test(ua) || (ios && !/Safari\//.test(ua)) ? 'app' : ios ? 'ios' : 'menu');
+    }
+  };
+  if (P.kind === 'web') {
+    root.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; tell(); });
+    root.addEventListener('appinstalled', function () { ask = null; });
+  }
   P.theme = function (dark) { if (A) A.bars(dark); };
   P.exit = function () { if (A) A.exit(); };
   root.Platform = P;

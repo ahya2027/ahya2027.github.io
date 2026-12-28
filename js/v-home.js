@@ -48,7 +48,7 @@
         var ls = []; u.ch.forEach(function (c) { c.ls.forEach(function (l) { if (sci || !T.lessons[l].sci) ls.push(l); }); });
         return '<div><div class="un">' + esc(u.name) + ': ' + esc(u.title) + '</div><ul>' + ls.map(function (l) { var L = T.lessons[l]; return '<li><a href="#lesson-' + (l + 1) + '"><span class="nm">' + esc(L.name) + '</span><span class="bs" role="img" aria-label="' + L.sk.map(function (s, i) { return s.n + ': ' + UI.STATE[st.skill[l + '.' + i].state]; }).join('، ') + '">' + L.sk.map(function (s, i) { return UI.bb(st.skill[l + '.' + i]); }).join('') + '</span></a></li>'; }).join('') + '</ul></div>';
       }).join('') + '</div><p class="mut sm" style="margin-top:9px">كل دائرة مهارة في الدرس، وتُظلَّل حسب إجاباتك.</p>' + UI.legend + '</section>';
-      return top + hero() + '<main class="wrap">' + acts + map + '</main>';
+      return top + hero() + '<main class="wrap">' + Site.bar() + acts + map + '</main>';
     }
   };
 

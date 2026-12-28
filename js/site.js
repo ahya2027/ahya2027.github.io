@@ -1,0 +1,39 @@
+/* الموقع المنشور: تثبيته على شاشة الجهاز ومشاركة رابطه */
+(function (root) {
+  'use strict';
+  var I = Platform.install, ic = UI.ic, web = Platform.kind === 'web', Site = root.Site = {};
+  function title() { return 'ثبّت التطبيق على ' + (I.phone ? 'جوالك' : 'جهازك'); }
+  function link() { return new URL('./', location.href).href; }
+
+  /* شريط الشاشة الرئيسية: يختفي بعد التثبيت أو بزر الإخفاء */
+  function bar() { return I.can() && !App.S.misc.noinst ? '<div class="inst">' + ic('inst') + '<b>' + title() + '</b><button class="btn sm" data-a="install">تثبيت</button><button class="ib" data-a="noinst" aria-label="إخفاء">' + ic('x') + '</button></div>' : ''; }
+  Site.bar = function () { return web ? '<div id="inst">' + bar() + '</div>' : ''; };
+
+  /* صفحة الإعدادات */
+  function row() { return I.can() ? '<button class="rowb" data-a="install">' + ic('inst') + '<span class="g"><b>' + title() + '</b><span>أيقونة على الشاشة، ويفتح دون إنترنت</span></span><span class="e">' + ic('next') + '</span></button>' : ''; }
+  Site.rows = function () {
+    return web ? '<section><h2 style="margin-bottom:10px">التثبيت والمشاركة</h2><ul class="pn rows"><li id="instp">' + row() + '</li><li><button class="rowb" data-a="sharesite">' + ic('share') + '<span class="g"><b>شارك التطبيق</b><span>أرسل الرابط لزملائك</span></span><span class="e">' + ic('next') + '</span></button></li></ul></section>' : '';
+  };
+  function fill() { var a = document.getElementById('inst'), b = document.getElementById('instp'); if (a) a.innerHTML = bar(); if (b) b.innerHTML = row(); }
+  document.addEventListener('install', fill);
+  if (web) root.addEventListener('appinstalled', function () { App.S.misc.noinst = 1; App.save('misc'); fill(); UI.toast('ثُبّت أحياء 2027 على ' + (I.phone ? 'جوالك' : 'جهازك')); });
+  UI.act('noinst', function () { App.S.misc.noinst = 1; App.save('misc'); fill(); UI.toast('تجد التثبيت في الإعدادات متى أردت'); });
+
+  function steps(a) { return '<ol class="steps">' + a.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') + '</ol>'; }
+  UI.act('install', function () {
+    I.run().then(function (r) {
+      if (r === 'yes' || r === 'no') return fill();
+      if (r === 'app') return UI.dialog('<h2>افتح الرابط في ' + (I.ios ? 'Safari' : 'Chrome') + '</h2><p class="mut">الصفحة مفتوحة الآن داخل تطبيق آخر، والتثبيت يعمل من المتصفح فقط. انسخ الرابط والصقه في ' + (I.ios ? 'Safari' : 'Chrome') + '.</p><div class="acts"><button class="btn grow" data-r="y">انسخ الرابط</button></div>').then(function (y) { if (y) copy(); });
+      var old = App.S.att.length || App.S.plan;
+      UI.dialog('<h2>' + title() + '</h2>' + (r === 'ios' ? steps(['اضغط زر المشاركة ' + ic('up') + ' في المتصفح. إن لم يظهر، فافتح قائمة الصفحة بجانب العنوان أولًا.', 'انزل في القائمة واضغط «إضافة إلى الشاشة الرئيسية».', 'اضغط «إضافة».']) +
+        '<p class="note g">' + (old ? 'نتائجك في المتصفح لا تنتقل إلى التطبيق المثبّت. احفظ نسخة احتياطية من الإعدادات، ثم استرجعها داخله.' : 'ثبّته قبل أن تبدأ الحل، فنتائجك في المتصفح لا تنتقل إليه.') + '</p>' :
+        steps(['افتح قائمة المتصفح ' + ic('dots') + ' من أعلى الشاشة أو أسفلها.', 'اضغط «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».', 'اضغط «تثبيت».'])) + '<div class="acts"><button class="btn grow" data-r="">تم</button></div>');
+    });
+  });
+
+  function copy() { var u = link(); return Platform.copy(u).then(function (ok) { UI.toast(ok ? 'نُسخ رابط التطبيق' : 'رابط التطبيق: ' + u); }); }
+  UI.act('sharesite', function () {
+    if (!navigator.share) return copy();
+    navigator.share({ title: 'أحياء 2027', text: 'تطبيق أحياء 2027، ' + UI.AUTHOR, url: link() }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+  });
+})(window);
