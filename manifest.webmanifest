@@ -2,14 +2,14 @@
  "id": "./",
  "name": "أحياء 2027",
  "short_name": "أحياء 2027",
- "description": "امتحانات تجريبية من 40 سؤالًا بنظام 2027 في العلوم الحياتية، وتشخيص لنقاط ضعفك، وخطة دراسية، وأسئلة PDF للطباعة.",
+ "description": "امتحانات تجريبية من 40 سؤالًا في العلوم الحياتية للعلمي والزراعي، وتشخيص لنقاط ضعفك، وأسئلة PDF للطباعة.",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f2f7f5",
- "theme_color": "#07463e",
+ "background_color": "#80d6f4",
+ "theme_color": "#80d6f4",
  "categories": [
   "education"
  ],
@@ -19,7 +19,7 @@
    "sizes": "720x1368",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "الصفحة الرئيسية"
+   "label": "الرئيسية"
   },
   {
    "src": "shots/2.jpg",
@@ -47,7 +47,7 @@
    "sizes": "1280x760",
    "type": "image/jpeg",
    "form_factor": "wide",
-   "label": "الصفحة الرئيسية"
+   "label": "الرئيسية"
   },
   {
    "src": "shots/w2.jpg",
